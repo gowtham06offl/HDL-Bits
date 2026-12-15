@@ -1,0 +1,31 @@
+1. What is Sign Extension?
+Interview Answer (30–45 seconds)
+
+"Sign extension is the process of increasing the number of bits of a signed binary number without changing its actual value. We do this by copying the most significant bit, which is the sign bit, into all the newly added higher bits. If the sign bit is 0, we fill the new bits with 0s because the number is positive. If the sign bit is 1, we fill the new bits with 1s because the number is negative. This ensures that the numerical value remains the same even after increasing the bit width.
+
+If the interviewer asks "Why?"
+
+You can say:
+
+"Processors and ALUs perform arithmetic on operands of the same bit width. If one operand is 4 bits and another is 8 bits, we first extend the 4-bit number to 8 bits. For signed numbers, simply adding zeros may change the value of negative numbers. So we copy the sign bit to preserve the original value."
+
+
+2. What is Overflow?
+Interview Answer
+
+"Overflow occurs when the result of an arithmetic operation is too large or too small to be represented using the available number of bits. In other words, the correct answer exists mathematically, but it cannot be stored in the given bit width."
+
+3. Why does Positive + Positive = Negative mean Overflow?
+Interview Answer
+
+"When we add two positive numbers, the result should always be positive. If the hardware produces a negative result, it indicates that the correct answer could not be represented within the available bit width. Therefore, this is called overflow."
+
+4. Why does Negative + Negative = Positive mean Overflow?
+Interview Answer
+
+"When we add two negative numbers, the result should also be negative. If the result becomes positive, it means the actual answer is outside the representable range, so the sign has wrapped around. This indicates overflow."
+
+5. Why does Positive + Negative never Overflow?
+Interview Answer
+
+"When one number is positive and the other is negative, they partially cancel each other. So the result always lies between the two numbers. Because of this, the result cannot exceed the representable range, and overflow does not occur."
